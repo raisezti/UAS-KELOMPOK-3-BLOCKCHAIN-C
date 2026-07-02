@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portal UMKM — SertifikasiHalal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-mid: #2d9e62;
+    --gold: #c8972a;
+    --gold-light: #fdf3e0;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f5;
+    --gray-200: #e9ecef;
+    --gray-400: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-700: #495057;
+    --gray-800: #343a40;
+    --gray-900: #212529;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 4px rgba(0,0,0,0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--gray-50); color: var(--gray-900); min-height: 100vh; }
+
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+    gap: 16px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+  .logo-text { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .logo-text span { color: var(--green); }
+  .nav-links { display: flex; gap: 8px; flex: 1; }
+  .nav-link { padding: 8px 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; color: var(--gray-600); text-decoration: none; transition: all 0.2s; }
+  .nav-link:hover { background: var(--gray-100); color: var(--gray-900); }
+  .nav-link.active { background: var(--green-light); color: var(--green); }
+  .header-actions { display: flex; align-items: center; gap: 10px; }
+
+  .wallet-btn {
+    display: flex; align-items: center; gap: 8px; padding: 8px 16px;
+    border-radius: var(--radius-sm); font-size: 14px; font-weight: 600;
+    border: none; cursor: pointer; transition: all 0.2s; font-family: var(--font);
+  }
+  .wallet-btn.disconnected { background: var(--gold-light); color: var(--gold); border: 1px solid #f0c060; }
+  .wallet-btn.connected { background: var(--green-light); color: var(--green); border: 1px solid #a8d8be; }
+  .wallet-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .admin-link {
+    padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+    color: var(--gray-600); text-decoration: none; border: 1px solid var(--gray-200);
+  }
+  .admin-link:hover { background: var(--gray-100); }
+
+  .main { max-width: 1100px; margin: 0 auto; padding: 32px 24px; display: grid; grid-template-columns: 400px 1fr; gap: 24px; align-items: start; }
+  @media (max-width: 860px) { .main { grid-template-columns: 1fr; } }
+
+  .card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; }
+  .card-header { padding: 20px 24px 16px; border-bottom: 1px solid var(--gray-100); }
+  .card-title { font-size: 15px; font-weight: 700; color: var(--gray-900); margin-bottom: 2px; }
+  .card-subtitle { font-size: 13px; color: var(--gray-600); }
+  .card-body { padding: 20px 24px; }
+
+  .form-group { margin-bottom: 16px; }
+  label { display: block; font-size: 13px; font-weight: 600; color: var(--gray-700); margin-bottom: 6px; }
+  input, select, textarea {
+    width: 100%; padding: 10px 14px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: var(--font); font-size: 14px; color: var(--gray-900); background: var(--white);
+    transition: all 0.2s; outline: none;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(45, 158, 98, 0.12); }
+  textarea { resize: vertical; min-height: 80px; }
+
+  .btn {
+    width: 100%; padding: 12px 20px; border-radius: var(--radius-sm); font-family: var(--font);
+    font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-primary { background: var(--green); color: white; }
+  .btn-primary:hover { background: #155e38; transform: translateY(-1px); box-shadow: 0 4px 12px rgba(26, 122, 74, 0.3); }
+  .btn-primary:active { transform: translateY(0); }
+  .btn-primary:disabled { background: var(--gray-400); cursor: not-allowed; transform: none; box-shadow: none; }
+
+  .toast {
+    display: none; align-items: flex-start; gap: 10px; padding: 12px 16px; border-radius: var(--radius-sm);
+    font-size: 13px; margin-top: 16px; animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+  .toast.success { display: flex; background: var(--green-light); border: 1px solid #a8d8be; color: var(--green); }
+  .toast.error { display: flex; background: var(--red-light); border: 1px solid #f5b8b3; color: var(--red); }
+  .toast-icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+  .toast-content { flex: 1; }
+  .toast-title { font-weight: 700; margin-bottom: 2px; }
+  .toast-msg { font-size: 12px; opacity: 0.85; }
+  .tx-link {
+    display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-family: var(--mono);
+    color: var(--green); text-decoration: none; margin-top: 6px; padding: 4px 8px;
+    background: rgba(26,122,74,0.08); border-radius: 4px;
+  }
+
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  thead th {
+    padding: 10px 14px; text-align: left; font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+    text-transform: uppercase; color: var(--gray-600); background: var(--gray-50); border-bottom: 1px solid var(--gray-200);
+  }
+  tbody tr { border-bottom: 1px solid var(--gray-100); transition: background 0.15s; }
+  tbody tr:last-child { border-bottom: none; }
+  tbody tr:hover { background: var(--gray-50); }
+  tbody td { padding: 12px 14px; color: var(--gray-800); vertical-align: middle; }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; letter-spacing: 0.02em; }
+  .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .badge.active { background: var(--green-light); color: var(--green); }
+  .badge.pending { background: var(--gold-light); color: var(--gold); }
+  .badge.expired { background: var(--gray-100); color: var(--gray-600); }
+  .badge.revoked { background: var(--red-light); color: var(--red); }
+  .cert-no { font-family: var(--mono); font-size: 12px; color: var(--gray-600); }
+  .hash-chip {
+    display: inline-flex; align-items: center; gap: 6px; font-family: var(--mono); font-size: 11px;
+    color: var(--gray-600); background: var(--gray-50); border: 1px solid var(--gray-200);
+    border-radius: 6px; padding: 4px 8px; cursor: pointer; max-width: 220px;
+  }
+  .hash-chip:hover { background: var(--gray-100); border-color: var(--gray-300); }
+  .hash-chip .hash-text { word-break: break-all; line-height: 1.4; }
+  .hash-chip .hash-copy-icon { flex-shrink: 0; opacity: 0.6; align-self: flex-start; }
+  .hash-chip.copied { color: var(--green); border-color: var(--green); }
+  .hash-empty { font-family: var(--mono); font-size: 12px; color: var(--gray-400); }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--gray-400); }
+  .empty-icon { font-size: 32px; margin-bottom: 10px; }
+  .empty-text { font-size: 14px; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .stat-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--green); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--gray-600); }
+
+  .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+  .section-title { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  .spinner.dark { border: 2px solid rgba(0,0,0,0.1); border-top-color: var(--green); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .connect-hint { text-align: center; padding: 40px 20px; color: var(--gray-600); font-size: 14px; }
+  .reject-note { font-size: 12px; color: var(--red); margin-top: 4px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">☪</div>
+    <div class="logo-text">Sertifikasi<span>Halal</span>.id</div>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html" class="nav-link active">Portal UMKM</a>
+    <a href="verify.html" class="nav-link">Verifikasi Publik</a>
+  </nav>
+  <div class="header-actions">
+    <a href="admin.html" class="admin-link">Login Admin</a>
+    <button class="wallet-btn disconnected" id="walletBtn" onclick="connectWallet()">
+      <span class="wallet-dot"></span>
+      <span id="walletLabel">Hubungkan MetaMask</span>
+    </button>
+  </div>
+</header>
+
+<div class="main">
+
+  <!-- KIRI: FORM -->
+  <div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Daftarkan Produk Baru</div>
+        <div class="card-subtitle">Data akan disimpan on-chain ke Ethereum Sepolia</div>
+      </div>
+      <div class="card-body">
+        <div class="form-group">
+          <label>Nama Produk</label>
+          <input type="text" id="productName" placeholder="contoh: Keripik Singkong Pedas">
+        </div>
+        <div class="form-group">
+          <label>Kategori</label>
+          <select id="category">
+            <option value="">Pilih kategori...</option>
+            <option>Makanan</option>
+            <option>Minuman</option>
+            <option>Camilan</option>
+            <option>Bumbu & Rempah</option>
+            <option>Olahan Daging</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Deskripsi Produk</label>
+          <textarea id="description" placeholder="Deskripsikan produk Anda, bahan utama, cara produksi..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="registerBtn" onclick="registerProduct()">
+          <span>Daftarkan ke Blockchain</span>
+          <span>→</span>
+        </button>
+
+        <div class="toast" id="toast">
+          <div class="toast-icon" id="toastIcon"></div>
+          <div class="toast-content">
+            <div class="toast-title" id="toastTitle"></div>
+            <div class="toast-msg" id="toastMsg"></div>
+            <a href="#" class="tx-link" id="txLink" style="display:none" target="_blank">
+              🔗 Lihat di Etherscan Sepolia ↗
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- KANAN: DASHBOARD -->
+  <div>
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="statTotal">0</div>
+        <div class="stat-label">Total Produk</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--green)" id="statActive">0</div>
+        <div class="stat-label">Sertifikat Aktif</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--gold)" id="statPending">0</div>
+        <div class="stat-label">Menunggu Audit</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Riwayat Produk Saya</div>
+        <div class="card-subtitle">Data diambil langsung dari blockchain, hanya milik wallet yang terhubung</div>
+      </div>
+      <div class="card-body" style="padding:0">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Produk</th>
+                <th>No. Sertifikat</th>
+                <th>Kode Hash (Keccak-256)</th>
+                <th>Status</th>
+                <th>Berlaku Hingga</th>
+              </tr>
+            </thead>
+            <tbody id="productTable">
+              <tr><td colspan="5"><div class="connect-hint">Hubungkan MetaMask untuk melihat produk Anda</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script>
+  // ====== KONFIGURASI SMART CONTRACT KELOMPOK ======
+  // GANTI dengan address hasil deploy ulang dari Remix (lihat catatan_deploy.md)
+  const contractAddress = "0xfdcc7B6088264c80B234DC3d0C71583041fF370A";
+
+  const contractABI = [
+    {"inputs":[{"internalType":"address","name":"_issuer","type":"address"}],"name":"addAuthorizedIssuer","outputs":[],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"_productId","type":"uint256"},{"internalType":"string","name":"_issuedBy","type":"string"},{"internalType":"string","name":"_auditNotes","type":"string"}],"name":"approveProduct","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"_productId","type":"uint256"},{"internalType":"string","name":"_reason","type":"string"}],"name":"rejectProduct","outputs":[],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[{"internalType":"string","name":"_name","type":"string"},{"internalType":"string","name":"_category","type":"string"},{"internalType":"string","name":"_description","type":"string"}],"name":"registerProduct","outputs":[{"internalType":"uint256","name":"","type":"uint256"}],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[],"name":"getAllProductIds","outputs":[{"internalType":"uint256[]","name":"","type":"uint256[]"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"products","outputs":[{"internalType":"uint256","name":"productId","type":"uint256"},{"internalType":"address","name":"ownerAddress","type":"address"},{"internalType":"string","name":"productName","type":"string"},{"internalType":"string","name":"category","type":"string"},{"internalType":"string","name":"description","type":"string"},{"internalType":"uint256","name":"registeredAt","type":"uint256"},{"internalType":"bool","name":"isRegistered","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"isProductPending","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"isProductRejected","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"rejectReason","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"productToCertNo","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"string","name":"","type":"string"}],"name":"certificates","outputs":[{"internalType":"string","name":"certificateNumber","type":"string"},{"internalType":"uint256","name":"productId","type":"uint256"},{"internalType":"string","name":"issuedBy","type":"string"},{"internalType":"uint256","name":"issuedAt","type":"uint256"},{"internalType":"uint256","name":"expiredAt","type":"uint256"},{"internalType":"enum HalalCertification.CertificateStatus","name":"status","type":"uint8"},{"internalType":"string","name":"auditNotes","type":"string"}],"stateMutability":"view","type":"function"},
+    {"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"authorizedIssuers","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"}
+  ];
+
+  let provider, signer, contract, walletConnected = false, myAddress = "";
+  const STATUS_LABEL = ["pending", "active", "expired", "revoked"];
+  const STATUS_TEXT = { pending: "Pending Audit", active: "Aktif", expired: "Kedaluwarsa", revoked: "Dicabut" };
+
+  // Auto-reconnect saat halaman dibuka/refresh, kalau wallet sudah pernah di-approve sebelumnya
+  window.addEventListener('load', async () => {
+    if (typeof window.ethereum === 'undefined') return;
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_accounts' }); // tidak munculkan popup
+      if (accounts.length > 0) {
+        await setupWallet(accounts[0]);
+      }
+    } catch (e) { console.error(e); }
+  });
+
+  // Update otomatis kalau user ganti akun atau ganti network di MetaMask, tanpa perlu klik ulang
+  if (typeof window.ethereum !== 'undefined') {
+    window.ethereum.on('accountsChanged', async (accounts) => {
+      if (accounts.length === 0) {
+        walletConnected = false;
+        const btn = document.getElementById('walletBtn');
+        btn.className = 'wallet-btn disconnected';
+        btn.innerHTML = '<span class="wallet-dot"></span><span id="walletLabel">Hubungkan MetaMask</span>';
+      } else {
+        await setupWallet(accounts[0]);
+      }
+    });
+    window.ethereum.on('chainChanged', () => window.location.reload());
+  }
+
+  async function setupWallet(address) {
+    provider = new ethers.providers.Web3Provider(window.ethereum);
+    signer = provider.getSigner();
+    contract = new ethers.Contract(contractAddress, contractABI, signer);
+    myAddress = address;
+    walletConnected = true;
+
+    const btn = document.getElementById('walletBtn');
+    btn.className = 'wallet-btn connected';
+    btn.innerHTML = `<span class="wallet-dot"></span><span>${myAddress.substring(0,6)}...${myAddress.substring(38)}</span>`;
+
+    await loadMyProducts();
+  }
+
+  async function connectWallet() {
+    const btn = document.getElementById('walletBtn');
+    if (typeof window.ethereum === 'undefined') {
+      alert("Silakan instal ekstensi MetaMask terlebih dahulu!");
+      return;
+    }
+    try {
+      btn.innerHTML = '<div class="spinner"></div><span>Menghubungkan...</span>';
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      await setupWallet(accounts[0]);
+    } catch (error) {
+      alert("Koneksi dibatalkan: " + error.message);
+      btn.className = 'wallet-btn disconnected';
+      btn.innerHTML = '<span class="wallet-dot"></span><span id="walletLabel">Hubungkan MetaMask</span>';
+    }
+  }
+
+  // Kode Hash (Keccak-256, 64 karakter hex) diturunkan langsung dari No. Sertifikat.
+  // Karena murni fungsi dari data yang sudah ada on-chain (certNo), kode hash ini otomatis
+  // tersedia untuk semua produk — termasuk produk lama yang sudah lebih dulu disetujui —
+  // tanpa perlu deploy ulang smart contract.
+  function computeCertHash(certNo) {
+    if (!certNo) return null;
+    return ethers.utils.keccak256(ethers.utils.toUtf8Bytes(certNo)); // "0x" + 64 karakter hex
+  }
+
+  function hashChipHtml(fullHash) {
+    if (!fullHash) return `<span class="hash-empty">—</span>`;
+    const hex = fullHash.slice(2); // buang prefix 0x -> persis 64 karakter, TIDAK disingkat
+    return `<span class="hash-chip" title="Klik untuk salin kode hash lengkap (64 karakter)" onclick="copyHash('${hex}', this)">
+      <span class="hash-text">${hex}</span>
+      <span class="hash-copy-icon">⧉</span>
+    </span>`;
+  }
+
+  function copyHash(hex, el) {
+    navigator.clipboard.writeText(hex).then(() => {
+      const original = el.querySelector('.hash-text').textContent;
+      el.classList.add('copied');
+      el.querySelector('.hash-text').textContent = 'Tersalin!';
+      setTimeout(() => {
+        el.classList.remove('copied');
+        el.querySelector('.hash-text').textContent = original;
+      }, 1200);
+    });
+  }
+
+  // Ambil semua product ID lalu filter milik wallet yang sedang login
+  async function loadMyProducts() {
+    const tbody = document.getElementById('productTable');
+    tbody.innerHTML = `<tr><td colspan="6"><div class="connect-hint"><div class="spinner dark" style="margin:0 auto 8px"></div>Mengambil data dari blockchain...</div></td></tr>`;
+
+    try {
+      const allIds = await contract.getAllProductIds();
+      const rows = [];
+
+      for (const idBN of allIds) {
+        const id = idBN.toNumber ? idBN.toNumber() : Number(idBN);
+        const p = await contract.products(id);
+        if (p.ownerAddress.toLowerCase() !== myAddress.toLowerCase()) continue;
+
+        let statusKey = 'pending';
+        let certNoDisplay = '—';
+        let expiredDisplay = 'Menunggu';
+        let rejectMsg = '';
+
+        const pending = await contract.isProductPending(id);
+        const rejected = await contract.isProductRejected(id);
+
+        if (rejected) {
+          statusKey = 'revoked';
+          expiredDisplay = '—';
+          rejectMsg = await contract.rejectReason(id);
+        } else if (pending) {
+          statusKey = 'pending';
+        } else {
+          const certNo = await contract.productToCertNo(id);
+          certNoDisplay = certNo;
+          const cert = await contract.certificates(certNo);
+          const now = Math.floor(Date.now() / 1000);
+          const expiredAt = cert.expiredAt.toNumber ? cert.expiredAt.toNumber() : Number(cert.expiredAt);
+          statusKey = now > expiredAt ? 'expired' : 'active';
+          expiredDisplay = new Date(expiredAt * 1000).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'});
+        }
+
+        const certHash = statusKey !== 'pending' && !rejected ? computeCertHash(certNoDisplay) : null;
+
+        rows.push({ id, name: p.productName, category: p.category, statusKey, certNoDisplay, certHash, expiredDisplay, rejectMsg });
+      }
+
+      renderRows(rows);
+    } catch (error) {
+      console.error(error);
+      tbody.innerHTML = `<tr><td colspan="6"><div class="connect-hint">Gagal memuat data: ${error.message}</div></td></tr>`;
+    }
+  }
+
+  function renderRows(rows) {
+    const tbody = document.getElementById('productTable');
+    if (rows.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="6"><div class="empty-state"><div class="empty-icon">📦</div><div class="empty-text">Belum ada produk terdaftar dari wallet ini</div></div></td></tr>`;
+    } else {
+      tbody.innerHTML = rows.map(r => `
+        <tr>
+          <td><span class="cert-no" style="font-weight:700; color:var(--gray-800)">#${r.id}</span></td>
+          <td>
+            <div style="font-weight:600; color:var(--gray-900)">${escapeHtml(r.name)}</div>
+            <div style="font-size:12px; color:var(--gray-600)">${escapeHtml(r.category)}</div>
+            ${r.rejectMsg ? `<div class="reject-note">Ditolak: ${escapeHtml(r.rejectMsg)}</div>` : ''}
+          </td>
+          <td><span class="cert-no">${r.certNoDisplay}</span></td>
+          <td>${hashChipHtml(r.certHash)}</td>
+          <td><span class="badge ${r.statusKey}"><span class="badge-dot"></span>${STATUS_TEXT[r.statusKey]}</span></td>
+          <td style="font-size:13px; color:${r.statusKey === 'pending' ? 'var(--gray-400)' : 'inherit'}">${r.expiredDisplay}</td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('statTotal').textContent = rows.length;
+    document.getElementById('statActive').textContent = rows.filter(r => r.statusKey === 'active').length;
+    document.getElementById('statPending').textContent = rows.filter(r => r.statusKey === 'pending').length;
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  async function registerProduct() {
+    if (!walletConnected) {
+      alert("Harap hubungkan dompet MetaMask terlebih dahulu!");
+      return;
+    }
+
+    const name = document.getElementById('productName').value.trim();
+    const category = document.getElementById('category').value;
+    const desc = document.getElementById('description').value.trim();
+    const btn = document.getElementById('registerBtn');
+
+    if (!name || !category || !desc) {
+      alert("Form belum lengkap! Isi semua bidang inputan.");
+      return;
+    }
+
+    try {
+      btn.disabled = true;
+      btn.innerHTML = '<div class="spinner"></div><span>Menunggu MetaMask...</span>';
+
+      const tx = await contract.registerProduct(name, category, desc);
+      btn.innerHTML = '<div class="spinner"></div><span>Memvalidasi Blok...</span>';
+      const receipt = await tx.wait();
+
+      document.getElementById('productName').value = '';
+      document.getElementById('category').value = '';
+      document.getElementById('description').value = '';
+
+      const txLink = document.getElementById('txLink');
+      txLink.href = `https://sepolia.etherscan.io/tx/${receipt.transactionHash}`;
+      txLink.style.display = 'inline-flex';
+
+      const toast = document.getElementById('toast');
+      toast.className = `toast success`;
+      document.getElementById('toastIcon').textContent = '✅';
+      document.getElementById('toastTitle').textContent = 'Produk Sukses Terdaftar!';
+      document.getElementById('toastMsg').textContent = 'Status: Pending Audit. Menunggu persetujuan admin.';
+      toast.style.display = 'flex';
+
+      await loadMyProducts();
+    } catch (error) {
+      alert("Transaksi dibatalkan/gagal: " + error.message);
+      const toast = document.getElementById('toast');
+      toast.className = `toast error`;
+      document.getElementById('toastIcon').textContent = '❌';
+      document.getElementById('toastTitle').textContent = 'Transaksi Gagal';
+      document.getElementById('toastMsg').textContent = error.message;
+      toast.style.display = 'flex';
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<span>Daftarkan ke Blockchain</span><span>→</span>';
+    }
+  }
+</script>
+
+</body>
+</html>

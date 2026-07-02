@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verifikasi Halal — SertifikasiHalal.id</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-mid: #2d9e62;
+    --gold: #c8972a;
+    --gold-light: #fdf3e0;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f5;
+    --gray-200: #e9ecef;
+    --gray-400: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-800: #343a40;
+    --gray-900: #212529;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 10px 30px rgba(0,0,0,0.10);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: var(--font);
+    background: var(--gray-50);
+    color: var(--gray-900);
+    min-height: 100vh;
+  }
+
+  header {
+    background: var(--white);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--green);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 18px;
+  }
+
+  .logo-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gray-900);
+  }
+
+  .logo-text span { color: var(--green); }
+
+  .nav-links {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-link {
+    padding: 8px 16px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--gray-600);
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .nav-link:hover { background: var(--gray-100); color: var(--gray-900); }
+  .nav-link.active { background: var(--green-light); color: var(--green); }
+
+  .public-badge {
+    padding: 6px 14px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 600;
+    background: var(--green-light);
+    color: var(--green);
+    border: 1px solid #a8d8be;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #0f4d2e 0%, #1a7a4a 50%, #2d9e62 100%);
+    padding: 56px 24px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  .hero-content { position: relative; max-width: 600px; margin: 0 auto; }
+
+  .hero-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.9);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  .hero h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .hero p {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 32px;
+    line-height: 1.6;
+  }
+
+  /* SEARCH BOX */
+  .search-box {
+    background: white;
+    border-radius: var(--radius);
+    padding: 20px;
+    box-shadow: var(--shadow-lg);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .search-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+
+  .search-tab {
+    flex: 1;
+    min-width: 110px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    border: 1.5px solid var(--gray-200);
+    background: var(--white);
+    cursor: pointer;
+    color: var(--gray-600);
+    transition: all 0.2s;
+  }
+
+  .search-tab.active {
+    background: var(--green-light);
+    border-color: #a8d8be;
+    color: var(--green);
+  }
+
+  .search-input-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .search-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid var(--gray-200);
+    border-radius: var(--radius-sm);
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--gray-900);
+    outline: none;
+    transition: all 0.2s;
+  }
+
+  .search-input:focus {
+    border-color: var(--green-mid);
+    box-shadow: 0 0 0 3px rgba(45,158,98,0.12);
+  }
+
+  .search-btn {
+    padding: 12px 24px;
+    border-radius: var(--radius-sm);
+    font-family: var(--font);
+    font-size: 14px;
+    font-weight: 700;
+    background: var(--green);
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .search-btn:hover {
+    background: #155e38;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(26,122,74,0.3);
+  }
+
+  .search-hint {
+    margin-top: 10px;
+    font-size: 12px;
+    color: var(--gray-600);
+    display: flex;
+    gap: 16px;
+  }
+
+  .hint-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* MAIN */
+  .main {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 32px 24px;
+  }
+
+  /* RESULT CARD - VALID */
+  .result-valid {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px solid #2d9e62;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(26,122,74,0.12);
+    animation: fadeUp 0.4s ease;
+    display: none;
+  }
+
+  /* RESULT CARD - INVALID */
+  .result-invalid {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 2px solid var(--red);
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(192,57,43,0.12);
+    animation: fadeUp 0.4s ease;
+    display: none;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .result-header-valid {
+    background: linear-gradient(135deg, #1a7a4a, #2d9e62);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .result-header-invalid {
+    background: linear-gradient(135deg, #922b21, #c0392b);
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .result-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    flex-shrink: 0;
+  }
+
+  .result-header-text h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 4px;
+  }
+
+  .result-header-text p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .result-body {
+    padding: 24px 28px;
+  }
+
+  .info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .info-item {}
+
+  .info-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--gray-400);
+    margin-bottom: 4px;
+  }
+
+  .info-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--gray-900);
+  }
+
+  .info-value.mono {
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+
+  .divider {
+    height: 1px;
+    background: var(--gray-100);
+    margin: 20px 0;
+  }
+
+  .chain-proof {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 16px;
+    background: var(--gray-50);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--gray-200);
+  }
+
+  .chain-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .chain-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(0.85); }
+  }
+
+  .chain-label {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gray-700, #495057);
+  }
+
+  .chain-hash {
+    font-size: 11px;
+    font-family: var(--mono);
+    color: var(--gray-400);
+    margin-top: 2px;
+  }
+
+  .etherscan-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    border: 1px solid #a8d8be;
+    transition: all 0.2s;
+  }
+
+  .etherscan-link:hover {
+    background: var(--green);
+    color: white;
+    border-color: var(--green);
+  }
+
+  .btn-view-cert {
+    display: block;
+    width: 100%;
+    margin-top: 16px;
+    padding: 13px 20px;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(135deg, #1a7a4a 0%, #0d4d2e 100%);
+    color: white;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-view-cert:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(26,122,74,0.35);
+  }
+
+  /* ===== MODAL SERTIFIKAT ===== */
+  .cert-modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(15, 30, 22, 0.75);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(3px);
+  }
+  .cert-modal-overlay.open { display: flex; }
+
+  .cert-modal-close {
+    position: absolute;
+    top: 18px; right: 18px;
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 1002;
+  }
+  .cert-modal-close:hover { background: rgba(255,255,255,0.3); }
+
+  .cert-card {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    aspect-ratio: 1080 / 760;
+    background: linear-gradient(135deg, #f8fbf6 0%, #eef6ec 50%, #f8fbf6 100%);
+    border-radius: 10px;
+    border: 6px solid #0d4d2e;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    padding: 32px 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  .cert-card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1.5px solid #c8972a;
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  .cert-card::after {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 1px solid rgba(26,122,74,0.35);
+    border-radius: 4px;
+    pointer-events: none;
+  }
+  .cert-corner {
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    border: none;
+    pointer-events: none;
+    opacity: 0.75;
+  }
+  .cert-corner svg { width: 100%; height: 100%; }
+  .cert-corner.tl { top: 16px; left: 16px; }
+  .cert-corner.tr { top: 16px; right: 16px; transform: scaleX(-1); }
+  .cert-corner.bl { bottom: 16px; left: 16px; transform: scaleY(-1); }
+  .cert-corner.br { bottom: 16px; right: 16px; transform: scale(-1, -1); }
+  .cert-logo {
+    width: 64px; height: 64px;
+    border-radius: 50%;
+    background: var(--green);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px;
+    margin-bottom: 6px;
+    border: 3px solid #c8972a;
+  }
+  .cert-title {
+    font-size: 26px;
+    font-weight: 800;
+    color: #0d4d2e;
+    letter-spacing: 1px;
+    margin-bottom: 2px;
+    text-align: center;
+  }
+  .cert-subtitle {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #1a7a4a;
+    letter-spacing: 0.5px;
+    margin-bottom: 18px;
+    text-align: center;
+  }
+  .cert-fields {
+    width: 100%;
+    max-width: 540px;
+    margin-top: 4px;
+  }
+  .cert-field-row {
+    display: flex;
+    padding: 7px 0;
+    border-bottom: 1px dashed rgba(26,122,74,0.25);
+    font-size: 13px;
+  }
+  .cert-field-label {
+    width: 150px;
+    flex-shrink: 0;
+    font-weight: 700;
+    color: #0d4d2e;
+  }
+  .cert-field-value {
+    flex: 1;
+    color: #1a1a1a;
+    word-break: break-word;
+  }
+  .cert-footer {
+    margin-top: auto;
+    padding-top: 16px;
+    text-align: center;
+    font-size: 9.5px;
+    color: #5a7a68;
+    line-height: 1.5;
+  }
+  .cert-badges {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+    margin-top: 14px;
+  }
+  .cert-badge-pill {
+    padding: 5px 14px;
+    border-radius: 99px;
+    background: #0d4d2e;
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+  }
+  .cert-download-btn {
+    margin-top: 16px;
+    padding: 10px 22px;
+    border-radius: 8px;
+    border: none;
+    background: var(--gold);
+    color: white;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+  }
+  .cert-download-btn:hover { background: #b07f1f; }
+
+  @media (max-width: 600px) {
+    .cert-card { padding: 22px 18px; aspect-ratio: auto; }
+    .cert-title { font-size: 19px; }
+    .cert-field-label { width: 110px; font-size: 11.5px; }
+    .cert-field-value { font-size: 11.5px; }
+  }
+
+  /* LOADING */
+  .loading-state {
+    display: none;
+    text-align: center;
+    padding: 48px 24px;
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--gray-200);
+  }
+
+  .loading-spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-200);
+    border-top-color: var(--green);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+  }
+
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .loading-text { font-size: 14px; font-weight: 600; color: var(--gray-700, #495057); margin-bottom: 4px; }
+  .loading-sub { font-size: 13px; color: var(--gray-400); }
+
+  /* INITIAL STATE */
+  .initial-state {
+    text-align: center;
+    padding: 48px 24px;
+    color: var(--gray-400);
+  }
+
+  .initial-icon { font-size: 48px; margin-bottom: 16px; }
+  .initial-title { font-size: 16px; font-weight: 600; color: var(--gray-600); margin-bottom: 8px; }
+  .initial-desc { font-size: 14px; line-height: 1.6; }
+
+  /* SAMPLE CERTS */
+  .sample-section {
+    margin-top: 24px;
+  }
+
+  .sample-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--gray-600);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .sample-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sample-chip {
+    padding: 6px 14px;
+    border-radius: 99px;
+    background: var(--white);
+    border: 1px solid var(--gray-200);
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--gray-700, #495057);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .sample-chip:hover {
+    background: var(--green-light);
+    border-color: #a8d8be;
+    color: var(--green);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">☪</div>
+    <div class="logo-text">Sertifikasi<span>Halal</span>.id</div>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html" class="nav-link">Portal UMKM</a>
+    <a href="verify.html" class="nav-link active">Verifikasi Publik</a>
+  </nav>
+  <div class="public-badge">✓ Akses Publik — Tanpa Login</div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-label">🔍 Verifikasi Real-Time</div>
+    <h1>Cek Keaslian Sertifikat Halal</h1>
+    <p>Verifikasi langsung dari blockchain Ethereum — data tidak dapat dipalsukan dan dapat dibuktikan oleh siapapun, kapanpun.</p>
+
+    <div class="search-box">
+      <div class="search-tabs">
+        <button class="search-tab active" id="tabCert" onclick="setMode('cert')">📄 No. Sertifikat</button>
+        <button class="search-tab" id="tabProduct" onclick="setMode('product')">🔎 ID Produk / No. Pendaftaran</button>
+        <button class="search-tab" id="tabHash" onclick="setMode('hash')">🔗 Kode Hash</button>
+      </div>
+      <div class="search-input-row">
+        <input class="search-input" id="certInput" type="text"
+          placeholder="Contoh: BPJPH/2025/001234"
+          oninput="updateHashCounter()"
+          onkeydown="if(event.key==='Enter') verifyCert()">
+        <button class="search-btn" onclick="verifyCert()">Verifikasi</button>
+      </div>
+      <div id="hashCounter" style="display:none; font-size:12px; margin-top:6px; margin-bottom:-2px;"></div>
+      <div class="search-hint">
+        <span class="hint-item">⚡ Hasil instan dari blockchain</span>
+        <span class="hint-item">🌐 Data transparan & publik</span>
+        <span class="hint-item">🔗 Bisa cari pakai kode hash Keccak-256 (64 karakter)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- Initial state -->
+  <div class="initial-state" id="initialState">
+    <div class="initial-icon">☪</div>
+    <div class="initial-title">Masukkan nomor sertifikat untuk memulai verifikasi</div>
+    <div class="initial-desc">Temukan nomor sertifikat halal pada kemasan produk,<br>biasanya tercetak di samping logo halal MUI/BPJPH.</div>
+    <div class="sample-section">
+      <div class="sample-title">Coba contoh sertifikat</div>
+      <div class="sample-chips">
+        <span class="sample-chip" onclick="tryDemo('BPJPH/2025/001234')">BPJPH/2025/001234 ✓</span>
+        <span class="sample-chip" onclick="tryDemo('BPJPH/2025/001456')">BPJPH/2025/001456 ✓</span>
+        <span class="sample-chip" onclick="tryDemo('BPJPH/2024/009999')">BPJPH/2024/009999 ✗</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading -->
+  <div class="loading-state" id="loadingState">
+    <div class="loading-spinner"></div>
+    <div class="loading-text">Mengambil data dari blockchain...</div>
+    <div class="loading-sub">Menghubungi Ethereum Testnet Sepolia</div>
+  </div>
+
+  <!-- Hasil VALID -->
+  <div class="result-valid" id="resultValid">
+    <div class="result-header-valid">
+      <div class="result-icon">✓</div>
+      <div class="result-header-text">
+        <h2>HALAL VALID</h2>
+        <p>Sertifikat terverifikasi di blockchain Ethereum Sepolia</p>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">Nama Produk</div>
+          <div class="info-value" id="rProductName">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Pemilik UMKM</div>
+          <div class="info-value" id="rOwner">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Diterbitkan Oleh</div>
+          <div class="info-value" id="rIssuedBy">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">No. Sertifikat</div>
+          <div class="info-value mono" id="rCertNo">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Tanggal Terbit</div>
+          <div class="info-value" id="rIssuedAt">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Berlaku Hingga</div>
+          <div class="info-value" id="rExpiredAt">—</div>
+        </div>
+        <div class="info-item" style="grid-column: 1 / -1;">
+          <div class="info-label">Kode Hash (Keccak-256, 64 karakter)</div>
+          <div class="info-value mono" id="rCertHash" style="word-break: break-all; font-size: 12px;">—</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="chain-proof">
+        <div class="chain-left">
+          <div class="chain-dot"></div>
+          <div>
+            <div class="chain-label">Data tersimpan on-chain • Ethereum Testnet Sepolia</div>
+            <div class="chain-hash" id="rTxHash">Tx: 0x...</div>
+          </div>
+        </div>
+        <a class="etherscan-link" id="rEtherscanLink" href="#" target="_blank">
+          Lihat di Etherscan ↗
+        </a>
+      </div>
+      <button class="btn-view-cert" onclick="showCertificate()">🪪 Lihat Sertifikat Halal</button>
+    </div>
+  </div>
+
+  <!-- Hasil TIDAK VALID -->
+  <div class="result-invalid" id="resultInvalid">
+    <div class="result-header-invalid">
+      <div class="result-icon">✗</div>
+      <div class="result-header-text">
+        <h2>TIDAK VALID / Tidak Ditemukan</h2>
+        <p>Sertifikat tidak ditemukan atau sudah tidak berlaku di blockchain</p>
+      </div>
+    </div>
+    <div class="result-body">
+      <p style="font-size:14px; color:var(--gray-600); line-height:1.7; margin-bottom:16px">
+        Nomor sertifikat yang kamu masukkan tidak ditemukan dalam catatan blockchain kami. Ini bisa berarti:
+      </p>
+      <ul style="font-size:14px; color:var(--gray-600); line-height:2; padding-left:20px; margin-bottom:20px">
+        <li>Nomor sertifikat salah atau tidak valid</li>
+        <li>Sertifikat sudah kedaluwarsa atau dicabut (Revoked)</li>
+        <li>Produk ini belum memiliki sertifikasi halal resmi</li>
+        <li>Label halal pada produk kemungkinan <strong>dipalsukan</strong></li>
+      </ul>
+      <div class="chain-proof" style="border-color:var(--red-light); background:var(--red-light)">
+        <div class="chain-left">
+          <span style="font-size:16px">⚠️</span>
+          <div>
+            <div class="chain-label" style="color:var(--red)">Harap laporkan ke BPJPH jika mencurigai pemalsuan label</div>
+            <div class="chain-hash">halal.bpjph.go.id / 1500 254</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hasil mode ID Produk: Pending -->
+  <div class="result-invalid" id="resultPending" style="border-color:#f0c060; background:var(--gold-light)">
+    <div class="result-header-invalid" style="background:transparent">
+      <div class="result-icon" style="background:var(--gold)">⏳</div>
+      <div class="result-header-text">
+        <h2 style="color:var(--gold)">MENUNGGU AUDIT</h2>
+        <p style="color:var(--gray-700)">Produk sudah terdaftar on-chain, belum diproses admin</p>
+      </div>
+    </div>
+    <div class="result-body" style="background:transparent">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">ID Produk</div>
+          <div class="info-value mono" id="pProductId">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Nama Produk</div>
+          <div class="info-value" id="pProductName">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Kategori</div>
+          <div class="info-value" id="pCategory">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Tanggal Diajukan</div>
+          <div class="info-value" id="pRegisteredAt">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hasil mode ID Produk: Ditolak -->
+  <div class="result-invalid" id="resultRejected">
+    <div class="result-header-invalid">
+      <div class="result-icon">✗</div>
+      <div class="result-header-text">
+        <h2>PRODUK DITOLAK</h2>
+        <p>Pengajuan sertifikasi halal untuk produk ini ditolak admin</p>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">ID Produk</div>
+          <div class="info-value mono" id="rjProductId">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Nama Produk</div>
+          <div class="info-value" id="rjProductName">—</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="chain-proof" style="border-color:var(--red-light); background:var(--red-light)">
+        <div class="chain-left">
+          <span style="font-size:16px">📋</span>
+          <div>
+            <div class="chain-label" style="color:var(--red)">Alasan penolakan</div>
+            <div class="chain-hash" id="rjReason" style="color:var(--gray-800); font-family:var(--font)">—</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hasil mode ID Produk: Kedaluwarsa -->
+  <div class="result-invalid" id="resultExpiredProduct">
+    <div class="result-header-invalid" style="background:var(--gray-100)">
+      <div class="result-icon" style="background:var(--gray-600)">⏰</div>
+      <div class="result-header-text">
+        <h2 style="color:var(--gray-700)">SERTIFIKAT KEDALUWARSA</h2>
+        <p>Produk pernah disetujui, tapi masa berlaku sertifikat sudah habis</p>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">ID Produk</div>
+          <div class="info-value mono" id="exProductId">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Nama Produk</div>
+          <div class="info-value" id="exProductName">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">No. Sertifikat</div>
+          <div class="info-value mono" id="exCertNo">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Berlaku Hingga</div>
+          <div class="info-value" id="exExpiredAt">—</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hasil pencarian by ID Produk -->
+  <div class="result-product" id="resultProduct" style="display:none">
+    <div id="rpHeader" class="result-header-valid">
+      <div class="result-icon" id="rpIcon">●</div>
+      <div class="result-header-text">
+        <h2 id="rpTitle">—</h2>
+        <p id="rpSubtitle">—</p>
+      </div>
+    </div>
+    <div class="result-body">
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-label">ID Produk</div>
+          <div class="info-value mono" id="rpId">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Nama Produk</div>
+          <div class="info-value" id="rpName">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Kategori</div>
+          <div class="info-value" id="rpCategory">—</div>
+        </div>
+        <div class="info-item">
+          <div class="info-label">Tanggal Diajukan</div>
+          <div class="info-value" id="rpRegisteredAt">—</div>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div id="rpExtra"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Modal Sertifikat Halal -->
+<div class="cert-modal-overlay" id="certModalOverlay" onclick="if(event.target===this) closeCertificate()">
+  <button class="cert-modal-close" onclick="closeCertificate()">✕</button>
+  <div style="display:flex; flex-direction:column; align-items:center;">
+    <div class="cert-card" id="certCard">
+      <div class="cert-corner tl"><svg viewBox="0 0 40 40"><path d="M2 2 L2 16 M2 2 L16 2" stroke="#c8972a" stroke-width="2.5" fill="none"/><circle cx="2" cy="2" r="3" fill="#0d4d2e"/></svg></div>
+      <div class="cert-corner tr"><svg viewBox="0 0 40 40"><path d="M2 2 L2 16 M2 2 L16 2" stroke="#c8972a" stroke-width="2.5" fill="none"/><circle cx="2" cy="2" r="3" fill="#0d4d2e"/></svg></div>
+      <div class="cert-corner bl"><svg viewBox="0 0 40 40"><path d="M2 2 L2 16 M2 2 L16 2" stroke="#c8972a" stroke-width="2.5" fill="none"/><circle cx="2" cy="2" r="3" fill="#0d4d2e"/></svg></div>
+      <div class="cert-corner br"><svg viewBox="0 0 40 40"><path d="M2 2 L2 16 M2 2 L16 2" stroke="#c8972a" stroke-width="2.5" fill="none"/><circle cx="2" cy="2" r="3" fill="#0d4d2e"/></svg></div>
+      <div class="cert-logo">☪</div>
+      <div class="cert-title">SERTIFIKAT HALAL</div>
+      <div class="cert-subtitle">UNTUK USAHA MIKRO, KECIL, DAN MENENGAH (UMKM)</div>
+
+      <div class="cert-fields">
+        <div class="cert-field-row">
+          <div class="cert-field-label">No. Sertifikat</div>
+          <div class="cert-field-value mono" id="certNoOut">—</div>
+        </div>
+        <div class="cert-field-row">
+          <div class="cert-field-label">Nama Produk</div>
+          <div class="cert-field-value" id="certNameOut">—</div>
+        </div>
+        <div class="cert-field-row">
+          <div class="cert-field-label">Jenis Produk</div>
+          <div class="cert-field-value" id="certCategoryOut">—</div>
+        </div>
+        <div class="cert-field-row">
+          <div class="cert-field-label">Deskripsi Produk</div>
+          <div class="cert-field-value" id="certDescOut">—</div>
+        </div>
+        <div class="cert-field-row">
+          <div class="cert-field-label">Berlaku Hingga</div>
+          <div class="cert-field-value" id="certExpiredOut">—</div>
+        </div>
+        <div class="cert-field-row">
+          <div class="cert-field-label">Kode Hash (Keccak-256)</div>
+          <div class="cert-field-value mono" id="certHashOut" style="word-break: break-all; font-size: 11px;">—</div>
+        </div>
+      </div>
+
+      <div class="cert-badges">
+        <span class="cert-badge-pill">VERIFIED ON-CHAIN</span>
+        <span class="cert-badge-pill" id="certIssuedByOut">BPJPH</span>
+      </div>
+
+      <div class="cert-footer">
+        Sertifikat ini diterbitkan otomatis oleh smart contract dan tersimpan permanen di Ethereum Testnet Sepolia.<br>
+        Keaslian dapat diverifikasi ulang kapan saja di SertifikasiHalal.id — Portal Verifikasi Publik.
+      </div>
+    </div>
+    <button class="cert-download-btn" onclick="downloadCertificate()">⬇ Simpan sebagai Gambar</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script>
+  // ====== KONFIGURASI SMART CONTRACT KELOMPOK ======
+  // GANTI dengan address hasil deploy ulang dari Remix (sama dengan index.html & admin.html)
+  const contractAddress = "0xfdcc7B6088264c80B234DC3d0C71583041fF370A";
+  const contractABI = [
+    {"inputs":[{"internalType":"string","name":"_certNo","type":"string"}],"name":"verifyCertificate","outputs":[{"internalType":"string","name":"productName","type":"string"},{"internalType":"string","name":"issuedBy","type":"string"},{"internalType":"uint256","name":"issuedAt","type":"uint256"},{"internalType":"uint256","name":"expiredAt","type":"uint256"},{"internalType":"uint8","name":"status","type":"uint8"}],"stateMutability":"view","type":"function"},
+    {"inputs":[],"name":"getAllProductIds","outputs":[{"internalType":"uint256[]","name":"","type":"uint256[]"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"products","outputs":[{"internalType":"uint256","name":"productId","type":"uint256"},{"internalType":"address","name":"ownerAddress","type":"address"},{"internalType":"string","name":"productName","type":"string"},{"internalType":"string","name":"category","type":"string"},{"internalType":"string","name":"description","type":"string"},{"internalType":"uint256","name":"registeredAt","type":"uint256"},{"internalType":"bool","name":"isRegistered","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"isProductPending","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"isProductRejected","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"rejectReason","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"productToCertNo","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"string","name":"","type":"string"}],"name":"certificates","outputs":[{"internalType":"string","name":"certificateNumber","type":"string"},{"internalType":"uint256","name":"productId","type":"uint256"},{"internalType":"string","name":"issuedBy","type":"string"},{"internalType":"uint256","name":"issuedAt","type":"uint256"},{"internalType":"uint256","name":"expiredAt","type":"uint256"},{"internalType":"uint8","name":"status","type":"uint8"},{"internalType":"string","name":"auditNotes","type":"string"}],"stateMutability":"view","type":"function"}
+  ];
+
+  let searchMode = 'cert'; // 'cert' atau 'product'
+  let lastCertData = null; // data terakhir untuk render sertifikat visual
+
+  function showCertificate() {
+    if (!lastCertData) return;
+    document.getElementById('certNoOut').textContent = lastCertData.certNo;
+    document.getElementById('certNameOut').textContent = lastCertData.productName;
+    document.getElementById('certCategoryOut').textContent = lastCertData.category;
+    document.getElementById('certDescOut').textContent = lastCertData.description;
+    document.getElementById('certExpiredOut').textContent = new Date(lastCertData.expiredAt * 1000).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+    document.getElementById('certHashOut').textContent = lastCertData.certHash || computeCertHash(lastCertData.certNo).slice(2);
+    document.getElementById('certIssuedByOut').textContent = lastCertData.issuedBy;
+    document.getElementById('certModalOverlay').classList.add('open');
+  }
+
+  function closeCertificate() {
+    document.getElementById('certModalOverlay').classList.remove('open');
+  }
+
+  function downloadCertificate() {
+    const card = document.getElementById('certCard');
+    if (typeof html2canvas === 'undefined') {
+      alert("Gagal memuat library unduh gambar. Coba refresh halaman.");
+      return;
+    }
+    html2canvas(card, { scale: 2, backgroundColor: null }).then(canvas => {
+      const link = document.createElement('a');
+      link.download = `Sertifikat-Halal-${(lastCertData?.certNo || 'produk').replace(/\//g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    });
+  }
+
+  function setMode(mode) {
+    searchMode = mode;
+    document.getElementById('tabCert').classList.toggle('active', mode === 'cert');
+    document.getElementById('tabProduct').classList.toggle('active', mode === 'product');
+    document.getElementById('tabHash').classList.toggle('active', mode === 'hash');
+    const input = document.getElementById('certInput');
+    input.value = '';
+    if (mode === 'cert') input.placeholder = 'Contoh: BPJPH/2025/001234';
+    else if (mode === 'product') input.placeholder = 'Masukkan ID Produk, contoh: 7';
+    else input.placeholder = 'Tempel kode hash Keccak-256 (64 karakter hex)';
+    updateHashCounter();
+  }
+
+  // Feedback langsung soal panjang kode hash — supaya kalau hash ke-copy tidak lengkap
+  // (misal cuma sebagian yang tersalin), pengguna langsung tahu SEBELUM klik Verifikasi,
+  // bukan cuma dapat pesan "tidak ditemukan" yang membingungkan.
+  function updateHashCounter() {
+    const counter = document.getElementById('hashCounter');
+    if (searchMode !== 'hash') { counter.style.display = 'none'; return; }
+
+    const raw = document.getElementById('certInput').value.trim();
+    if (!raw) { counter.style.display = 'none'; return; }
+
+    const clean = normalizeHashInput(raw);
+    const len = clean.length;
+    const isHex = /^[0-9a-f]*$/.test(clean);
+    counter.style.display = 'block';
+
+    if (len === 64 && isHex) {
+      counter.style.color = 'var(--green, #0d4d2e)';
+      counter.textContent = `✓ ${len}/64 karakter — format hash valid`;
+    } else if (!isHex) {
+      counter.style.color = 'var(--red, #b42318)';
+      counter.textContent = `✕ Ada karakter yang bukan hex (0-9, a-f) — cek lagi hasil salinnya`;
+    } else {
+      counter.style.color = 'var(--red, #b42318)';
+      counter.textContent = `✕ ${len}/64 karakter — kode hash belum lengkap, salin ulang dari Portal UMKM`;
+    }
+  }
+
+  // Kode Hash (Keccak-256, 64 karakter hex) diturunkan langsung dari No. Sertifikat.
+  // Karena murni fungsi dari data yang sudah tersimpan on-chain (certNo), kode hash ini
+  // otomatis berlaku untuk semua sertifikat — termasuk yang diterbitkan sebelum fitur ini
+  // ditambahkan — tanpa perlu deploy ulang smart contract.
+  function computeCertHash(certNo) {
+    if (!certNo) return null;
+    return ethers.utils.keccak256(ethers.utils.toUtf8Bytes(certNo)); // "0x" + 64 karakter hex
+  }
+
+  function normalizeHashInput(raw) {
+    let h = raw.trim().toLowerCase();
+    if (h.startsWith('0x')) h = h.slice(2);
+    return h;
+  }
+
+  // RPC publik Sepolia — supaya verifikasi bisa dipakai TANPA install MetaMask sama sekali
+  // (publicnode lebih stabil dibanding rpc.sepolia.org yang sering rate-limited)
+  const PUBLIC_RPC = "https://ethereum-sepolia-rpc.publicnode.com";
+
+  async function getReadProvider() {
+    try {
+      const p = new ethers.providers.JsonRpcProvider(PUBLIC_RPC);
+      await p.getBlockNumber(); // test koneksi
+      return p;
+    } catch (e) {
+      console.warn("RPC publik gagal, coba fallback ke MetaMask:", e);
+      if (typeof window.ethereum !== 'undefined') {
+        return new ethers.providers.Web3Provider(window.ethereum);
+      }
+      throw e;
+    }
+  }
+
+  function tryDemo(certNo) {
+    document.getElementById('certInput').value = certNo;
+    verifyCert();
+  }
+
+  function hideAll() {
+    document.getElementById('initialState').style.display = 'none';
+    document.getElementById('loadingState').style.display = 'none';
+    document.getElementById('resultValid').style.display = 'none';
+    document.getElementById('resultInvalid').style.display = 'none';
+    document.getElementById('resultProduct').style.display = 'none';
+  }
+
+  // Fungsi Melakukan Pengecekan ke Blockchain Sepolia (READ - Tanpa Biaya Gas, tanpa MetaMask)
+  async function verifyCert() {
+    const inputVal = document.getElementById('certInput').value.trim();
+    if (!inputVal) {
+      const msg = searchMode === 'cert' ? "Masukkan nomor sertifikat terlebih dahulu!"
+        : searchMode === 'product' ? "Masukkan ID Produk terlebih dahulu!"
+        : "Masukkan kode hash terlebih dahulu!";
+      alert(msg);
+      return;
+    }
+
+    hideAll();
+    closeCertificate();
+    lastCertData = null;
+    document.getElementById('loadingState').style.display = 'block';
+
+    try {
+      const provider = await getReadProvider();
+      const contract = new ethers.Contract(contractAddress, contractABI, provider);
+
+      if (searchMode === 'cert') {
+        await verifyByCertNo(contract, inputVal);
+      } else if (searchMode === 'product') {
+        await verifyByProductId(contract, inputVal);
+      } else {
+        await verifyByHash(contract, inputVal);
+      }
+    } catch (error) {
+      hideAll();
+      document.getElementById('resultInvalid').style.display = 'block';
+      console.error("Gagal verifikasi:", error);
+    }
+  }
+
+  // Cari sertifikat berdasarkan Kode Hash (Keccak-256, 64 karakter).
+  // Hash tidak disimpan di kontrak, jadi kita hitung ulang keccak256(certNo) untuk tiap
+  // sertifikat yang sudah terbit lalu cocokkan dengan input — otomatis mencakup produk lama.
+  async function verifyByHash(contract, rawInput) {
+    const target = normalizeHashInput(rawInput);
+    if (target.length !== 64 || !/^[0-9a-f]+$/.test(target)) {
+      hideAll();
+      document.getElementById('resultInvalid').style.display = 'block';
+      return;
+    }
+
+    try {
+      const allIds = await contract.getAllProductIds();
+      let matchedCertNo = null;
+
+      for (const idBN of allIds) {
+        const id = idBN.toNumber ? idBN.toNumber() : Number(idBN);
+        const pending = await contract.isProductPending(id);
+        const rejected = await contract.isProductRejected(id);
+        if (pending || rejected) continue;
+
+        const certNo = await contract.productToCertNo(id);
+        if (!certNo) continue;
+
+        const hash = computeCertHash(certNo).slice(2); // buang 0x
+        if (hash === target) {
+          matchedCertNo = certNo;
+          break;
+        }
+      }
+
+      if (matchedCertNo) {
+        await verifyByCertNo(contract, matchedCertNo);
+      } else {
+        hideAll();
+        document.getElementById('resultInvalid').style.display = 'block';
+      }
+    } catch (error) {
+      console.error("Gagal mencari berdasarkan kode hash:", error);
+      hideAll();
+      document.getElementById('resultInvalid').style.display = 'block';
+    }
+  }
+
+  async function verifyByCertNo(contract, certNo) {
+    const data = await contract.verifyCertificate(certNo);
+    hideAll();
+
+    if (data.productName && data.productName !== "") {
+      const statusList = ["Menunggu Audit", "Aktif", "Kedaluwarsa", "Dicabut"];
+
+      document.getElementById('rProductName').textContent = data.productName;
+      document.getElementById('rOwner').textContent = "Pelaku UMKM Terdaftar On-Chain";
+      document.getElementById('rIssuedBy').textContent = data.issuedBy || "BPJPH Kantor Pusat";
+      document.getElementById('rCertNo').textContent = certNo;
+      document.getElementById('rCertHash').textContent = computeCertHash(certNo).slice(2);
+      document.getElementById('rIssuedAt').textContent = new Date(data.issuedAt * 1000).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+      document.getElementById('rExpiredAt').textContent = new Date(data.expiredAt * 1000).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+
+      const statusIdx = data.status;
+      document.getElementById('rTxHash').textContent = "Status: " + statusList[statusIdx];
+      document.getElementById('rEtherscanLink').href = `https://sepolia.etherscan.io/address/${contractAddress}`;
+
+      if (statusIdx === 1) {
+        document.getElementById('resultValid').style.display = 'block';
+
+        // Ambil category & description produk untuk ditampilkan di sertifikat visual
+        try {
+          const certData = await contract.certificates(certNo);
+          const productId = certData.productId.toNumber ? certData.productId.toNumber() : Number(certData.productId);
+          const prod = await contract.products(productId);
+          lastCertData = {
+            certNo: certNo,
+            certHash: computeCertHash(certNo).slice(2),
+            productName: data.productName,
+            category: prod.category,
+            description: prod.description,
+            issuedBy: data.issuedBy || "BPJPH Kantor Pusat",
+            expiredAt: data.expiredAt
+          };
+        } catch (e) {
+          console.error("Gagal ambil detail produk untuk sertifikat:", e);
+          lastCertData = {
+            certNo: certNo, certHash: computeCertHash(certNo).slice(2), productName: data.productName, category: "—", description: "—",
+            issuedBy: data.issuedBy || "BPJPH Kantor Pusat", expiredAt: data.expiredAt
+          };
+        }
+      } else {
+        document.getElementById('resultInvalid').style.display = 'block';
+      }
+    } else {
+      document.getElementById('resultInvalid').style.display = 'block';
+    }
+  }
+
+  async function verifyByProductId(contract, idStr) {
+    const id = parseInt(idStr, 10);
+    if (isNaN(id) || id <= 0) {
+      hideAll();
+      document.getElementById('resultInvalid').style.display = 'block';
+      return;
+    }
+
+    const p = await contract.products(id);
+    hideAll();
+
+    if (!p.isRegistered) {
+      document.getElementById('resultInvalid').style.display = 'block';
+      return;
+    }
+
+    document.getElementById('rpId').textContent = '#' + id;
+    document.getElementById('rpName').textContent = p.productName;
+    document.getElementById('rpCategory').textContent = p.category;
+    document.getElementById('rpRegisteredAt').textContent = new Date(p.registeredAt * 1000).toLocaleDateString('id-ID', {day: 'numeric', month: 'long', year: 'numeric'});
+
+    const pending = await contract.isProductPending(id);
+    const rejected = await contract.isProductRejected(id);
+    const header = document.getElementById('rpHeader');
+    const extra = document.getElementById('rpExtra');
+
+    if (rejected) {
+      const reason = await contract.rejectReason(id);
+      header.className = 'result-header-invalid';
+      document.getElementById('rpIcon').textContent = '✗';
+      document.getElementById('rpTitle').textContent = 'PRODUK DITOLAK';
+      document.getElementById('rpSubtitle').textContent = 'Permohonan sertifikasi halal produk ini ditolak oleh admin';
+      extra.innerHTML = `<div class="chain-proof" style="border-color:var(--red-light); background:var(--red-light)">
+        <div class="chain-left">
+          <span style="font-size:16px">⚠️</span>
+          <div>
+            <div class="chain-label" style="color:var(--red)">Alasan penolakan:</div>
+            <div class="chain-hash" style="color:var(--gray-800)">${escapeHtml(reason)}</div>
+          </div>
+        </div>
+      </div>`;
+    } else if (pending) {
+      header.className = 'result-header-valid';
+      header.style.background = 'linear-gradient(135deg, #c8972a 0%, #e0ad3c 100%)';
+      document.getElementById('rpIcon').textContent = '⏳';
+      document.getElementById('rpTitle').textContent = 'MENUNGGU AUDIT';
+      document.getElementById('rpSubtitle').textContent = 'Produk sudah terdaftar di blockchain, sedang menunggu persetujuan admin';
+      extra.innerHTML = `<div class="chain-proof">
+        <div class="chain-left">
+          <div class="chain-dot"></div>
+          <div><div class="chain-label">Belum ada sertifikat diterbitkan untuk produk ini</div></div>
+        </div>
+      </div>`;
+    } else {
+      const certNo = await contract.productToCertNo(id);
+      const cert = await contract.certificates(certNo);
+      const now = Math.floor(Date.now() / 1000);
+      const expiredAt = cert.expiredAt.toNumber ? cert.expiredAt.toNumber() : Number(cert.expiredAt);
+      const isExpired = now > expiredAt;
+
+      header.className = isExpired ? 'result-header-invalid' : 'result-header-valid';
+      header.style.background = '';
+      document.getElementById('rpIcon').textContent = isExpired ? '✗' : '✓';
+      document.getElementById('rpTitle').textContent = isExpired ? 'SERTIFIKAT KEDALUWARSA' : 'DISETUJUI & AKTIF';
+      document.getElementById('rpSubtitle').textContent = isExpired ? 'Sertifikat sudah melewati masa berlaku' : 'Produk ini memiliki sertifikat halal aktif';
+      extra.innerHTML = `<div class="chain-proof">
+        <div class="chain-left">
+          <div class="chain-dot"></div>
+          <div>
+            <div class="chain-label">No. Sertifikat</div>
+            <div class="chain-hash">${certNo}</div>
+          </div>
+        </div>
+        <a class="etherscan-link" href="https://sepolia.etherscan.io/address/${contractAddress}" target="_blank">Lihat di Etherscan ↗</a>
+      </div>
+      <p style="font-size:13px; color:var(--gray-600); margin-top:8px">Berlaku hingga ${new Date(expiredAt * 1000).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})}</p>
+      <p style="font-size:12px; color:var(--gray-500); margin-top:4px; word-break:break-all;"><strong>Kode Hash (Keccak-256):</strong> <span class="mono">${computeCertHash(certNo).slice(2)}</span></p>
+      ${!isExpired ? '<button class="btn-view-cert" onclick="showCertificate()">🪪 Lihat Sertifikat Halal</button>' : ''}`;
+
+      if (!isExpired) {
+        lastCertData = {
+          certNo: certNo, certHash: computeCertHash(certNo).slice(2), productName: p.productName, category: p.category, description: p.description,
+          issuedBy: cert.issuedBy || "BPJPH Kantor Pusat", expiredAt: expiredAt
+        };
+      }
+    }
+
+    document.getElementById('resultProduct').style.display = 'block';
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>

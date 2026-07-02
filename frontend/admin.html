@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin — SertifikasiHalal</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a7a4a;
+    --green-light: #e8f5ee;
+    --green-mid: #2d9e62;
+    --gold: #c8972a;
+    --gold-light: #fdf3e0;
+    --red: #c0392b;
+    --red-light: #fdecea;
+    --gray-50: #f8f9fa;
+    --gray-100: #f1f3f5;
+    --gray-200: #e9ecef;
+    --gray-400: #adb5bd;
+    --gray-600: #6c757d;
+    --gray-700: #495057;
+    --gray-800: #343a40;
+    --gray-900: #212529;
+    --white: #ffffff;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+    --radius: 12px;
+    --radius-sm: 8px;
+    --font: 'Plus Jakarta Sans', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font); background: var(--gray-50); color: var(--gray-900); min-height: 100vh; }
+
+  header {
+    background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 0 32px;
+    display: flex; align-items: center; justify-content: space-between; height: 64px;
+    position: sticky; top: 0; z-index: 100; box-shadow: var(--shadow-sm); gap: 16px;
+  }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo-icon { width: 36px; height: 36px; background: var(--green); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 18px; }
+  .logo-text { font-size: 16px; font-weight: 700; color: var(--gray-900); }
+  .logo-text span { color: var(--green); }
+  .admin-tag { padding: 6px 14px; border-radius: 99px; font-size: 12px; font-weight: 700; background: var(--gray-900); color: white; }
+  .nav-links { display: flex; gap: 8px; flex: 1; justify-content: center; }
+  .nav-link { padding: 8px 16px; border-radius: var(--radius-sm); font-size: 14px; font-weight: 500; color: var(--gray-600); text-decoration: none; }
+  .nav-link:hover { background: var(--gray-100); color: var(--gray-900); }
+
+  .wallet-btn {
+    display: flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--radius-sm);
+    font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: all 0.2s; font-family: var(--font);
+  }
+  .wallet-btn.disconnected { background: var(--gold-light); color: var(--gold); border: 1px solid #f0c060; }
+  .wallet-btn.connected { background: var(--green-light); color: var(--green); border: 1px solid #a8d8be; }
+  .wallet-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .main { max-width: 980px; margin: 0 auto; padding: 32px 24px; }
+
+  .gate {
+    text-align: center; padding: 64px 24px; background: var(--white); border-radius: var(--radius);
+    border: 1px solid var(--gray-200); color: var(--gray-600);
+  }
+  .gate-icon { font-size: 40px; margin-bottom: 16px; }
+  .gate-title { font-size: 17px; font-weight: 700; color: var(--gray-900); margin-bottom: 8px; }
+  .gate-desc { font-size: 14px; line-height: 1.6; max-width: 420px; margin: 0 auto; }
+  .gate.denied { border-color: #f5b8b3; }
+  .gate.denied .gate-title { color: var(--red); }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 24px; }
+  .stat-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px; text-align: center; }
+  .stat-num { font-size: 28px; font-weight: 700; color: var(--green); line-height: 1; margin-bottom: 4px; }
+  .stat-label { font-size: 12px; color: var(--gray-600); }
+
+  .card { background: var(--white); border-radius: var(--radius); border: 1px solid var(--gray-200); box-shadow: var(--shadow-sm); overflow: hidden; margin-bottom: 20px; }
+  .card-header { padding: 18px 24px; border-bottom: 1px solid var(--gray-100); }
+  .card-title { font-size: 15px; font-weight: 700; }
+  .card-subtitle { font-size: 13px; color: var(--gray-600); margin-top: 2px; }
+
+  .pending-item { padding: 20px 24px; border-bottom: 1px solid var(--gray-100); }
+  .pending-item:last-child { border-bottom: none; }
+  .pi-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 12px; gap: 12px; }
+  .pi-name { font-size: 15px; font-weight: 700; color: var(--gray-900); }
+  .pi-meta { font-size: 12px; color: var(--gray-600); margin-top: 2px; }
+  .pi-desc { font-size: 13px; color: var(--gray-700); line-height: 1.5; margin-bottom: 14px; background: var(--gray-50); padding: 10px 12px; border-radius: var(--radius-sm); }
+  .pi-owner { font-family: var(--mono); font-size: 11px; color: var(--gray-400); }
+
+  .badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+  .badge.pending { background: var(--gold-light); color: var(--gold); }
+
+  .action-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .form-group { margin-bottom: 10px; }
+  label { display: block; font-size: 12px; font-weight: 600; color: var(--gray-700); margin-bottom: 5px; }
+  input, textarea {
+    width: 100%; padding: 9px 12px; border: 1.5px solid var(--gray-200); border-radius: var(--radius-sm);
+    font-family: var(--font); font-size: 13px; outline: none;
+  }
+  input:focus, textarea:focus { border-color: var(--green-mid); box-shadow: 0 0 0 3px rgba(45, 158, 98, 0.12); }
+  textarea { resize: vertical; min-height: 50px; }
+
+  .btn { padding: 10px 16px; border-radius: var(--radius-sm); font-family: var(--font); font-size: 13px; font-weight: 700; border: none; cursor: pointer; width: 100%; transition: all 0.2s; }
+  .btn-approve { background: var(--green); color: white; }
+  .btn-approve:hover { background: #155e38; }
+  .btn-reject { background: var(--red-light); color: var(--red); border: 1px solid #f5b8b3; }
+  .btn-reject:hover { background: #f9d6d2; }
+  .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--gray-400); }
+  .empty-icon { font-size: 32px; margin-bottom: 10px; }
+
+  .manage-box { display: flex; gap: 8px; padding: 16px 24px; }
+  .manage-box input { flex: 1; }
+  .manage-box button { padding: 9px 18px; border-radius: var(--radius-sm); border: 1px solid var(--gray-200); background: var(--white); font-weight: 600; font-size: 13px; cursor: pointer; }
+  .manage-box button:hover { background: var(--gray-50); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">☪</div>
+    <div class="logo-text">Sertifikasi<span>Halal</span>.id</div>
+    <span class="admin-tag">ADMIN</span>
+  </div>
+  <nav class="nav-links">
+    <a href="index.html" class="nav-link">Portal UMKM</a>
+    <a href="verify.html" class="nav-link">Verifikasi Publik</a>
+  </nav>
+  <button class="wallet-btn disconnected" id="walletBtn" onclick="connectWallet()">
+    <span class="wallet-dot"></span>
+    <span id="walletLabel">Hubungkan MetaMask</span>
+  </button>
+</header>
+
+<div class="main">
+
+  <!-- Belum connect -->
+  <div class="gate" id="gateConnect">
+    <div class="gate-icon">🔐</div>
+    <div class="gate-title">Hubungkan wallet admin Anda</div>
+    <div class="gate-desc">Hanya wallet yang terdaftar sebagai issuer resmi (authorizedIssuers) di smart contract yang bisa mengakses dashboard ini. Tidak perlu edit Etherscan manual.</div>
+  </div>
+
+  <!-- Bukan admin -->
+  <div class="gate denied" id="gateDenied" style="display:none">
+    <div class="gate-icon">⛔</div>
+    <div class="gate-title">Anda bukan admin/issuer resmi</div>
+    <div class="gate-desc">Wallet <span id="deniedAddress" style="font-family:var(--mono)"></span> belum diotorisasi. Minta pemilik kontrak menjalankan <code>addAuthorizedIssuer(alamat_anda)</code> sekali saja lewat wallet owner.</div>
+  </div>
+
+  <!-- Dashboard admin -->
+  <div id="adminDashboard" style="display:none">
+
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-num" id="statPendingCount">0</div>
+        <div class="stat-label">Menunggu Persetujuan</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--green)" id="statApprovedCount">0</div>
+        <div class="stat-label">Total Disetujui</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-num" style="color:var(--red)" id="statRejectedCount">0</div>
+        <div class="stat-label">Total Ditolak</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Produk Menunggu Audit</div>
+        <div class="card-subtitle">No. sertifikat dibuat otomatis (format BPJPH/tahun/urutan) saat disetujui — berlaku 365 hari dari tanggal approve</div>
+      </div>
+      <div id="pendingList">
+        <div class="empty-state"><div class="empty-icon">⏳</div>Memuat data...</div>
+      </div>
+    </div>
+
+    <div class="card" id="ownerOnlyCard" style="display:none">
+      <div class="card-header">
+        <div class="card-title">Kelola Admin/Issuer</div>
+        <div class="card-subtitle">Hanya owner kontrak yang bisa menambah admin lain</div>
+      </div>
+      <div class="manage-box">
+        <input type="text" id="newIssuerAddress" placeholder="0x... alamat wallet admin baru">
+        <button onclick="addIssuer()">Tambah Admin</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/ethers@5.7.2/dist/ethers.umd.min.js"></script>
+<script>
+  // GANTI dengan address hasil deploy ulang dari Remix (sama dengan index.html & verify.html)
+  const contractAddress = "0xfdcc7B6088264c80B234DC3d0C71583041fF370A";
+
+  const contractABI = [
+    {"inputs":[{"internalType":"address","name":"_issuer","type":"address"}],"name":"addAuthorizedIssuer","outputs":[],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"_productId","type":"uint256"},{"internalType":"string","name":"_issuedBy","type":"string"},{"internalType":"string","name":"_auditNotes","type":"string"}],"name":"approveProduct","outputs":[{"internalType":"string","name":"","type":"string"}],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"_productId","type":"uint256"},{"internalType":"string","name":"_reason","type":"string"}],"name":"rejectProduct","outputs":[],"stateMutability":"nonpayable","type":"function"},
+    {"inputs":[],"name":"getAllProductIds","outputs":[{"internalType":"uint256[]","name":"","type":"uint256[]"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"products","outputs":[{"internalType":"uint256","name":"productId","type":"uint256"},{"internalType":"address","name":"ownerAddress","type":"address"},{"internalType":"string","name":"productName","type":"string"},{"internalType":"string","name":"category","type":"string"},{"internalType":"string","name":"description","type":"string"},{"internalType":"uint256","name":"registeredAt","type":"uint256"},{"internalType":"bool","name":"isRegistered","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"isProductPending","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"uint256","name":"","type":"uint256"}],"name":"isProductRejected","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"},
+    {"inputs":[],"name":"owner","outputs":[{"internalType":"address","name":"","type":"address"}],"stateMutability":"view","type":"function"},
+    {"inputs":[{"internalType":"address","name":"","type":"address"}],"name":"authorizedIssuers","outputs":[{"internalType":"bool","name":"","type":"bool"}],"stateMutability":"view","type":"function"}
+  ];
+
+  let provider, signer, contract, myAddress = "";
+
+  // Auto-reconnect saat halaman dibuka/refresh, kalau wallet sudah pernah di-approve sebelumnya
+  window.addEventListener('load', async () => {
+    if (typeof window.ethereum === 'undefined') return;
+    try {
+      const accounts = await window.ethereum.request({ method: 'eth_accounts' }); // tidak munculkan popup
+      if (accounts.length > 0) {
+        await setupWallet(accounts[0]);
+      }
+    } catch (e) { console.error(e); }
+  });
+
+  if (typeof window.ethereum !== 'undefined') {
+    window.ethereum.on('accountsChanged', async (accounts) => {
+      if (accounts.length === 0) {
+        location.reload();
+      } else {
+        await setupWallet(accounts[0]);
+      }
+    });
+    window.ethereum.on('chainChanged', () => window.location.reload());
+  }
+
+  async function setupWallet(address) {
+    provider = new ethers.providers.Web3Provider(window.ethereum);
+    signer = provider.getSigner();
+    contract = new ethers.Contract(contractAddress, contractABI, signer);
+    myAddress = address;
+
+    const btn = document.getElementById('walletBtn');
+    btn.className = 'wallet-btn connected';
+    btn.innerHTML = `<span class="wallet-dot"></span><span>${myAddress.substring(0,6)}...${myAddress.substring(38)}</span>`;
+
+    await checkAdminAccess();
+  }
+
+  async function connectWallet() {
+    const btn = document.getElementById('walletBtn');
+    if (typeof window.ethereum === 'undefined') {
+      alert("Silakan instal ekstensi MetaMask terlebih dahulu!");
+      return;
+    }
+    try {
+      btn.innerHTML = '<div class="wallet-dot"></div><span>Menghubungkan...</span>';
+      const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+      await setupWallet(accounts[0]);
+    } catch (error) {
+      alert("Koneksi dibatalkan: " + error.message);
+      btn.className = 'wallet-btn disconnected';
+      btn.innerHTML = '<span class="wallet-dot"></span><span>Hubungkan MetaMask</span>';
+    }
+  }
+
+  async function checkAdminAccess() {
+    document.getElementById('gateConnect').style.display = 'none';
+
+    const isAuthorized = await contract.authorizedIssuers(myAddress);
+    if (!isAuthorized) {
+      document.getElementById('gateDenied').style.display = 'block';
+      document.getElementById('deniedAddress').textContent = myAddress;
+      return;
+    }
+
+    document.getElementById('adminDashboard').style.display = 'block';
+
+    const contractOwner = await contract.owner();
+    if (contractOwner.toLowerCase() === myAddress.toLowerCase()) {
+      document.getElementById('ownerOnlyCard').style.display = 'block';
+    }
+
+    await loadPendingProducts();
+  }
+
+  async function loadPendingProducts() {
+    const list = document.getElementById('pendingList');
+    list.innerHTML = `<div class="empty-state">Memuat data dari blockchain...</div>`;
+
+    try {
+      const allIds = await contract.getAllProductIds();
+      const pendingItems = [];
+      let approvedCount = 0, rejectedCount = 0;
+
+      for (const idBN of allIds) {
+        const id = idBN.toNumber ? idBN.toNumber() : Number(idBN);
+        const pending = await contract.isProductPending(id);
+        const rejected = await contract.isProductRejected(id);
+
+        if (rejected) { rejectedCount++; continue; }
+        if (!pending) { approvedCount++; continue; }
+
+        const p = await contract.products(id);
+        pendingItems.push({ id, name: p.productName, category: p.category, description: p.description, owner: p.ownerAddress, registeredAt: p.registeredAt });
+      }
+
+      document.getElementById('statPendingCount').textContent = pendingItems.length;
+      document.getElementById('statApprovedCount').textContent = approvedCount;
+      document.getElementById('statRejectedCount').textContent = rejectedCount;
+
+      if (pendingItems.length === 0) {
+        list.innerHTML = `<div class="empty-state"><div class="empty-icon">✅</div>Tidak ada produk yang menunggu persetujuan</div>`;
+        return;
+      }
+
+      list.innerHTML = pendingItems.map(item => `
+        <div class="pending-item">
+          <div class="pi-head">
+            <div>
+              <div class="pi-name">${escapeHtml(item.name)} <span class="badge pending">#${item.id} · ${escapeHtml(item.category)}</span></div>
+              <div class="pi-meta">Diajukan ${new Date(item.registeredAt * 1000).toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})} · <span class="pi-owner">${item.owner}</span></div>
+            </div>
+          </div>
+          <div class="pi-desc">${escapeHtml(item.description)}</div>
+          <div class="action-grid">
+            <div>
+              <div class="form-group">
+                <label>Diterbitkan oleh (nama lembaga)</label>
+                <input type="text" id="issuedBy-${item.id}" placeholder="contoh: BPJPH Kantor Pusat" value="BPJPH Kantor Pusat">
+              </div>
+              <div class="form-group">
+                <label>Catatan audit</label>
+                <textarea id="notes-${item.id}" placeholder="Catatan hasil audit (opsional)"></textarea>
+              </div>
+              <button class="btn btn-approve" id="approveBtn-${item.id}" onclick="approve(${item.id})">✓ Setujui & Terbitkan Sertifikat</button>
+            </div>
+            <div>
+              <div class="form-group">
+                <label>Alasan penolakan</label>
+                <textarea id="reason-${item.id}" placeholder="Wajib diisi jika ditolak, contoh: dokumen tidak lengkap"></textarea>
+              </div>
+              <button class="btn btn-reject" id="rejectBtn-${item.id}" onclick="reject(${item.id})" style="margin-top:38px">✗ Tolak Produk</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    } catch (error) {
+      console.error(error);
+      list.innerHTML = `<div class="empty-state">Gagal memuat data: ${error.message}</div>`;
+    }
+  }
+
+  async function approve(productId) {
+    const issuedBy = document.getElementById(`issuedBy-${productId}`).value.trim();
+    const notes = document.getElementById(`notes-${productId}`).value.trim();
+    if (!issuedBy) { alert("Isi nama lembaga penerbit dulu."); return; }
+
+    const btn = document.getElementById(`approveBtn-${productId}`);
+    try {
+      btn.disabled = true;
+      btn.textContent = 'Menunggu konfirmasi MetaMask...';
+      const tx = await contract.approveProduct(productId, issuedBy, notes);
+      btn.textContent = 'Memvalidasi blok...';
+      await tx.wait();
+      alert("Produk berhasil disetujui! Nomor sertifikat dibuat otomatis on-chain.");
+      await loadPendingProducts();
+    } catch (error) {
+      console.error(error);
+      alert("Gagal approve: " + error.message);
+      btn.disabled = false;
+      btn.textContent = '✓ Setujui & Terbitkan Sertifikat';
+    }
+  }
+
+  async function reject(productId) {
+    const reason = document.getElementById(`reason-${productId}`).value.trim();
+    if (!reason) { alert("Isi alasan penolakan dulu."); return; }
+
+    const btn = document.getElementById(`rejectBtn-${productId}`);
+    try {
+      btn.disabled = true;
+      btn.textContent = 'Menunggu konfirmasi MetaMask...';
+      const tx = await contract.rejectProduct(productId, reason);
+      btn.textContent = 'Memvalidasi blok...';
+      await tx.wait();
+      alert("Produk berhasil ditolak.");
+      await loadPendingProducts();
+    } catch (error) {
+      console.error(error);
+      alert("Gagal menolak: " + error.message);
+      btn.disabled = false;
+      btn.textContent = '✗ Tolak Produk';
+    }
+  }
+
+  async function addIssuer() {
+    const addr = document.getElementById('newIssuerAddress').value.trim();
+    if (!ethers.utils.isAddress(addr)) { alert("Alamat wallet tidak valid."); return; }
+    try {
+      const tx = await contract.addAuthorizedIssuer(addr);
+      await tx.wait();
+      alert("Admin baru berhasil ditambahkan!");
+      document.getElementById('newIssuerAddress').value = '';
+    } catch (error) {
+      alert("Gagal menambah admin: " + error.message);
+    }
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+</script>
+
+</body>
+</html>
